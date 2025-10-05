@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Disease Estimator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 300px; }
+    input, select, button { width: 100%; padding: 8px; margin: 6px 0; border-radius: 5px; border: 1px solid #ccc; }
+    button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background-color: #45a049; }
+    .result { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Heart Disease Estimator</h2>
+    <label>Age:</label>
+    <input type="number" id="age" value="55">
+
+    <label>Sex:</label>
+    <select id="sex">
+      <option value="1">Male</option>
+      <option value="0">Female</option>
+    </select>
+
+    <label>Chest Pain Type (cp):</label>
+    <select id="cp">
+      <option value="0">Typical Angina</option>
+      <option value="1">Atypical</option>
+      <option value="2">Non-anginal</option>
+      <option value="3">Asymptomatic</option>
+    </select>
+
+    <label>Resting Blood Pressure (mm Hg):</label>
+    <input type="number" id="trestbps" value="130">
+
+    <label>Cholesterol (mg/dl):</label>
+    <input type="number" id="chol" value="250">
+
+    <label>Fasting Blood Sugar &gt; 120 mg/dl:</label>
+    <select id="fbs">
+      <option value="0">No</option>
+      <option value="1">Yes</option>
+    </select>
+
+    <label>Max Heart Rate Achieved:</label>
+    <input type="number" id="thalach" value="150">
+
+    <label>Exercise Induced Angina:</label>
+    <select id="exang">
+      <option value="0">No</option>
+      <option value="1">Yes</option>
+    </select>
+
+    <label>ST Depression (oldpeak):</label>
+    <input type="number" step="0.1" id="oldpeak" value="1.0">
+
+    <button onclick="estimate()">Estimate</button>
+    <div class="result" id="result">Probability: —</div>
+  </div>
+
+  <script>
+    function estimate() {
+      const age = +document.getElementById('age').value;
+      const sex = +document.getElementById('sex').value;
+      const cp = +document.getElementById('cp').value;
+      const trestbps = +document.getElementById('trestbps').value;
+      const chol = +document.getElementById('chol').value;
+      const fbs = +document.getElementById('fbs').value;
+      const thalach = +document.getElementById('thalach').value;
+      const exang = +document.getElementById('exang').value;
+      const oldpeak = +document.getElementById('oldpeak').value;
+
+      // Simple toy estimator
+      let score = -5 + age*0.03 + sex*0.6 + cp*0.9 + trestbps*0.01 + chol*0.002 + fbs*0.4 + thalach*-0.02 + exang*0.9 + oldpeak*0.6;
+      const probability = 1 / (1 + Math.exp(-score));
+      document.getElementById('result').textContent = 'Estimated Probability: ' + (probability*100).toFixed(1) + '%';
+    }
+  </script>
+</body>
+</html>
